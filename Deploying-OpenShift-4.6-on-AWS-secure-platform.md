@@ -251,7 +251,22 @@ release image ip-172-31-14-217.eu-west-2.compute.internal:5000/ocp4/openshift4@s
 
 ## 4.0 OpenShift Install
 
+To use the new mirrored repository to install, add the following section to the install-config.yaml
 
+```
+imageContentSources:
+- mirrors:
+  - <bastion-host-ip>:5000/openshift46
+  source: quay.io/openshift-release-dev/ocp-release
+- mirrors:
+  - <bastion-host-ip>:5000/openshift46
+  source: quay.io/openshift-release-dev/ocp-v4.0-art-dev
+```
+
+Mirror images to path from above
+
+
+Added endpoints for the following services (also added a security group that allowed tcp/443 that endpoints are assigned to)
 
 ssh-keygen 
 eval "$(ssh-agent -s)"
